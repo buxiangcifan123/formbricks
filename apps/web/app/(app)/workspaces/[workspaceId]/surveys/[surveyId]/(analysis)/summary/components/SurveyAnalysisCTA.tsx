@@ -13,7 +13,7 @@ import { SuccessMessage } from "@/app/(app)/workspaces/[workspaceId]/surveys/[su
 import { ShareSurveyModal } from "@/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/summary/components/share-survey-modal";
 import { SurveyStatusDropdown } from "@/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/components/SurveyStatusDropdown";
 import { useSurvey } from "@/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/context/survey-context";
-import { getFormattedErrorMessage } from "@/lib/utils/helper";
+import { getFormattedErrorMessage, isActionSuccessful } from "@/lib/utils/helper";
 import { EditPublicSurveyAlertDialog } from "@/modules/survey/components/edit-public-survey-alert-dialog";
 import { useSingleUseId } from "@/modules/survey/hooks/useSingleUseId";
 import { copySurveyToOtherWorkspaceAction } from "@/modules/survey/list/actions";
@@ -98,7 +98,7 @@ export const SurveyAnalysisCTA = ({
       surveyId: surveyId,
       targetWorkspaceId: workspace.id,
     });
-    if (duplicatedSurveyResponse?.data) {
+    if (isActionSuccessful(duplicatedSurveyResponse)) {
       toast.success(t("workspace.surveys.survey_duplicated_successfully"));
       router.push(`/workspaces/${workspace?.id}/surveys/${duplicatedSurveyResponse.data.id}/edit`);
     } else {
@@ -134,7 +134,7 @@ export const SurveyAnalysisCTA = ({
       surveyId: survey.id,
       workspaceId: workspace.id,
     });
-    if (result?.data) {
+    if (isActionSuccessful(result)) {
       toast.success(
         t("workspace.surveys.summary.survey_reset_successfully", {
           responseCount: result.data.deletedResponsesCount,

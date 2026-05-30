@@ -17,6 +17,18 @@ import {
   getWorkspace,
 } from "@/lib/utils/services";
 
+/**
+ * Checks whether a server action result indicates a successful operation.
+ * Returns true only when data is present AND no serverError is set,
+ * guarding against edge cases where both fields might be populated.
+ */
+export const isActionSuccessful = <T>(result?: {
+  data?: T;
+  serverError?: string;
+}): result is { data: T } => {
+  return !!result?.data && !result?.serverError;
+};
+
 export const getFormattedErrorMessage = (result: {
   serverError?: string;
   validationErrors?: unknown;
