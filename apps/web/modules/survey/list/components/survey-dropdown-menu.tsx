@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { logger } from "@formbricks/logger";
 import { useWorkspace } from "@/app/(app)/workspaces/[workspaceId]/context/workspace-context";
 import { cn } from "@/lib/cn";
-import { getFormattedErrorMessage } from "@/lib/utils/helper";
+import { getFormattedErrorMessage, isActionSuccessful } from "@/lib/utils/helper";
 import { getV3ApiErrorMessage } from "@/modules/api/lib/v3-client";
 import { EditPublicSurveyAlertDialog } from "@/modules/survey/components/edit-public-survey-alert-dialog";
 import { copySurveyLink } from "@/modules/survey/lib/client-utils";
@@ -100,7 +100,7 @@ export const SurveyDropDownMenu = ({
         surveyId: survey.id,
         targetWorkspaceId: workspace.id,
       });
-      if (response?.data) {
+      if (isActionSuccessful(response)) {
         toast.success(t("workspace.surveys.survey_duplicated_successfully"));
         await queryClient.invalidateQueries({ queryKey: surveyKeys.lists() });
         return;
